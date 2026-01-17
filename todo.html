@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="container flex">
+            <div class="logo">
+                <img src="./picutre/ToDo.png" alt="logo">
+            </div>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="main-container">
+
+            <div class="text">
+                <h1>Simple ToDo App</h1>
+                <p>This todo app for test design.</p>
+            </div>
+
+            <div class="row">
+                <input type="text" placeholder="Enter text here" id="input-box">
+                <button id="btn" onclick="addTask()">+ Add New</button>
+            </div>
+
+            <div class="list-container" id="list-container">
+                <!-- <ul>
+                    <li>
+                        <span>Task 1</span>
+                        <span class="delete">✕</span>
+                    </li>
+                    <li>
+                        <span>Task 2</span>
+                        <span class="delete">✕</span>
+                    </li>
+                    <li>
+                        <span>Task 3</span>
+                        <span class="delete">✕</span>
+                    </li>
+                </ul> -->
+            </div>
+        </div>
+    </main>
+
+    <script src="./todo.js"></script>
+</body>
+
+</html>

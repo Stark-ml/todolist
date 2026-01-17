@@ -1,0 +1,93 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+header {
+    border-bottom: 1px solid #eee;
+}
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 12px 10px;
+}
+
+.flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+img {
+    width: 90px;
+}
+nav {
+    display: flex;
+    gap: 20px;
+}
+nav a {
+    text-decoration: none;
+    font-size: 16px;
+    color: #333;
+}
+.main-container {
+    max-width: 600px;
+    margin: 60px auto;
+}
+.text {
+    margin-bottom: 25px;
+}
+.text h1 {
+    margin-bottom: 6px;
+}
+.text p {
+    color: #777;
+    font-size: 14px;
+}
+.row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.row input {
+    flex: 1;
+    height: 42px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+#btn {
+    width: 120px;
+    height: 42px;
+    background: blue;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.list-container ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.list-container li {
+    list-style: none;
+    background: #f7f7f7;
+    padding: 14px 16px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.delete {
+    width: 26px;
+    height: 26px;
+    border: 1px solid red;
+    color: red;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+ }
