@@ -1,52 +1,69 @@
 const inputBox = document.getElementById("input-box");
 const listContainer = document.getElementById("list-container");
-
-function addTask() {
-  if (inputBox.value === "") {
-    console.log("you must write a task");
-  } else {
-    let li = document.createElement("li");
-    li.innerHTML = inputBox.value;
-    listContainer.appendChild(li);
-    li.style.gap = "10px"
-
-    let span = document.createElement("span");
-    span.innerHTML = "✕";
-       span.style.cursor = "pointer"
-      span.style.width = "20px";
-span.style.height = "20px";
-span.style.display = "inline-flex";
-span.style.alignItems = "center";
-span.style.justifyContent = "center";
-span.style.border = "1px solid red";
-span.style.borderRadius = "5px";
-span.style.color = "red"
-    li.appendChild(span);
-    updateCount()
-    saveData();
-  }
-  inputBox.value = "";
-}
-
-listContainer.addEventListener("click", function (e) {
-  if (e.target.tagName === "SPAN") {
-    e.target.parentElement.remove();
-    saveData()
-    updateCount()
-  }
-});
-function saveData() {
-  localStorage.setItem("tasks", listContainer.innerHTML);
-}
-function showData() {
-  listContainer.innerHTML = localStorage.getItem("tasks");
-}
-
 const totalCount = document.getElementById("counter");
 
-function updateCount() {
-  const tasks = listContainer.querySelectorAll("li");
-  totalCount.innerText = tasks.length;
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function addTask() {
+  const value = inputBox.value.trim();
+  if (value === "") {
+    return "no value";
+  }
+
+  tasks.push(value);
+  inputBox.value = "";
+
+  saveData();
+  renderTasks();
 }
-showData();
-updateCount();
+
+function renderTasks() {
+  listContainer.innerHTML = "";
+
+  tasks.forEach((task, index) => {
+    const li = document.createElement("li");
+
+    li.style.display = "flex";
+    li.style.justifyContent = "space-between";
+    li.style.alignItems = "center";
+
+    const text = document.createElement("span");
+    text.textContent = task;
+
+    const deleteBtn = document.createElement("span");
+    deleteBtn.textContent = "✕";
+    deleteBtn.style.cursor = "pointer";
+    deleteBtn.style.color = "red";
+    deleteBtn.style.width = "20px";
+    deleteBtn.style.height = "20px";
+    deleteBtn.style.display = "inline-flex";
+    deleteBtn.style.alignItems = "center";
+    deleteBtn.style.justifyContent = "center";
+    deleteBtn.style.border = "1px solid red";
+    deleteBtn.style.borderRadius = "5px";
+    deleteBtn.addEventListener("click", () => {
+      deleteTask(index);
+    });
+
+    li.appendChild(text);
+    li.appendChild(deleteBtn);
+    listContainer.appendChild(li);
+  });
+
+  updateCount();
+}
+
+function deleteTask(index) {
+  tasks.splice(index, 1);
+  saveData();
+  renderTasks();
+}
+
+function saveData() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+function updateCount() {
+  totalCount.textContent = tasks.length;
+}
+renderTasks();
