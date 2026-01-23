@@ -1,24 +1,23 @@
-const inputBox = document.getElementById("input-box");
+const inputBox = document.getElementById("input-box"); //id for html code
 const listContainer = document.getElementById("list-container");
 const totalCount = document.getElementById("counter");
 
-let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let tasks = JSON.parse(localStorage.getItem("tasks")) || []; //get array of sotaged item
 
 function addTask() {
-  const value = inputBox.value.trim();
+  const value = inputBox.value.trim(); //delete all the space in the end and start
   if (value === "") {
     return "no value";
   }
 
-  tasks.push(value);
+  tasks.push(value); //push the value into array
   inputBox.value = "";
-
   saveData();
   renderTasks();
 }
 
 function renderTasks() {
-  listContainer.innerHTML = "";
+  listContainer.innerHTML = ""; //delete all task in ul
 
   tasks.forEach((task, index) => {
     const li = document.createElement("li");
